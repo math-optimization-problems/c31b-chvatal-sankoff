@@ -1,0 +1,122 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Upper Bound 20/29 for the Four-Letter Chvatal-Sankoff Constant C_31b"
+  description: >-
+    Formalization proving Fekete convergence and C_31b <= 20/29 for the
+    four-letter Chvatal-Sankoff constant (teorth/optimizationproblems constant
+    31b), via a 4,640-state S_4-canonical mask-closed automaton with selective
+    X-lowering, lag-1 and lag-2 repetition weights, an exact integer
+    Collatz-Wielandt certificate, and finite weighted AM-GM endgame.
+  authors:
+    - "G. Du"
+  license: "MIT"
+  responsible_maintainers:
+    - "G. Du"
+
+classification:
+  arxiv:
+    - "math.PR"
+    - "math.CO"
+  msc2020:
+    - "60C05"
+    - "05A05"
+
+sources:
+  - title: "Optimization Problems: Constant 31b (Chvatal-Sankoff Constant for a Four-Letter Alphabet)"
+    contributors:
+      - name: "Damek Davis"
+        role: "maintainer"
+      - name: "Paata Ivanisvili"
+        role: "maintainer"
+      - name: "Terence Tao"
+        role: "maintainer"
+    id: "https://teorth.github.io/optimizationproblems/constants/31b.html"
+    type: "other"
+    location: "https://github.com/teorth/optimizationproblems/blob/main/constants/31b.md"
+    relationship: "background"
+    note: "Public problem table cataloging bounds on the four-letter Chvatal-Sankoff constant C_31b."
+  - title: "Improved bounds on the average length of longest common subsequences"
+    authors:
+      - "George S. Lueker"
+    id: "doi:10.1145/1516512.1516519"
+    type: "paper"
+    relationship: "adapts"
+    note: "Automaton and spectral-radius method for Chvatal-Sankoff bounds (J. ACM 56(3), 2009); adapted here with selective lowering and lag-1/lag-2 repetition weights."
+  - title: "On a speculated relation between Chvatal-Sankoff constants of several sequences"
+    authors:
+      - "Marcos Kiwi"
+      - "Jose Soto"
+    id: "doi:10.1017/s0963548309009900"
+    type: "paper"
+    relationship: "background"
+    note: "Multi-alphabet Chvatal-Sankoff bounds (Combin. Probab. Comput. 18, 2009)."
+  - title: "A rigorous upper bound for the four-letter Chvatal-Sankoff constant (C_31b <= 0.678862)"
+    authors:
+      - "W. Kirschenman"
+    id: "https://github.com/willk30/optimization-certificates/tree/ab5bedb47f8814abfc041291aa6f8dc27ed3b259/c31b-upper"
+    type: "other"
+    relationship: "adapts"
+    note: "Unrefereed starred computer-assisted bound 0.678862* introducing the S_4-quotiented mask-closed canonical-backtrack automaton adapted here at smaller scale in Lean."
+  - title: "Direct single-step mask-closed automaton with lag-1 and lag-2 repetition weights (C_31b < 0.676635618136)"
+    authors:
+      - "Sonny"
+    id: "https://github.com/SonnyChecksIn/chvatal-sankoff-31b-kary-repeats/tree/cdc66cca2e56a1150491a7b099f89ea90c5d1c25"
+    type: "other"
+    relationship: "adapts"
+    note: "Unrefereed starred computer-assisted bound 0.676635618136* introducing lag-1/lag-2 repetition weights and selective X-lowering adapted here at 4,640 states inside Lean."
+  - title: "Direct single-step mask-closed automaton with lag-1/2/3 repetition weights (C_31b < 0.67640970278747)"
+    authors:
+      - "Sonny"
+    id: "https://github.com/SonnyChecksIn/chvatal-sankoff-31b-lag3/tree/9218f60989312b68531ef88510e0c01930837dd4"
+    type: "other"
+    relationship: "background"
+    note: "Tighter unrefereed starred computer-assisted bound 0.67640970278747* (not formalized in Lean)."
+
+related_formalizations:
+  - id: "https://github.com/joangorting/ainders-chvatal-sankoff-31b-palomar"
+    relationship: "independent"
+    note: "Standing unstarred Lean 4 bound 83/120 by Anders Houlberg (PALOMAR-2026-12-23-000079); the present package establishes the sharper bound 20/29 using a 4,640-state automaton with lag-1/lag-2 repetition weights."
+
+status:
+  scope: >-
+    Formal proof of Chvatal31b.upper_bound in Lean 4.36.0 and Mathlib v4.36.0.
+    Solution.lean and its dependencies contain zero sorry and zero native_decide
+    (Challenge.lean retains one placeholder sorry for Comparator).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "Chvatal31b.upper_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      prompting_notes: >-
+        Offline construction of the 4,640-state automaton tables and integer
+        Collatz-Wielandt eigenvector witness, together with the Lean 4.36.0
+        formalization of Fekete convergence, S_4 equivariance, and canonical
+        backtrack covering, was prepared with automated assistance.
+
+review:
+  status: "unreviewed"
+  notes: "Awaiting external review."
+
+fidelity:
+  divergences:
+    - >-
+      Challenge.lean models uniform random four-letter words of length n by
+      explicit finite averaging over (Fin n -> Fin 4) x (Fin n -> Fin 4),
+      defines c31b = sSup (Set.range (fun n => expectedLcs4 (n + 1) / (n + 1))),
+      and establishes both Filter.Tendsto to c31b and c31b <= 20 / 29.
